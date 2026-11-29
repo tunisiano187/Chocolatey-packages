@@ -7,14 +7,14 @@ The installer have been downloaded from the official mirror and can be verified 
 1. Download the following installer(s):
 
 x32: https://www.xmedia-recode.de/download/XMediaRecode3628_setup.exe
-x64: https://www.xmedia-recode.de/download/XMediaRecode3641_x64_setup.exe
+x64: https://www.xmedia-recode.de/download/XMediaRecode3642_x64_setup.exe
 
 2. You can use one of the following methods to obtain the checksum(s):
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
 checksum32: 1BC77499CA10A924226F218FADAE93E55D1578C48166CE737FD9BDDDED57D7E6
-checksum64: B23E1031522597A92E1E4CCE1FBCE9106E9B0438C738E4C1C3EF9387BD064263
+checksum64: C93C27F10332694B795E991A95B0B9CEA410A272D4FFBE18515136592B6200F0
 checksumtype: sha256
 
 The included 'LICENSE.txt' file have been obtained from:
