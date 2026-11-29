@@ -2,7 +2,7 @@
 $packageName  = 'frink'
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url          = 'https://frinklang.org/frinkjar/frink.jar'
-$checksum     = 'CA267B62466EB46AC1B323B279C83634FA42B631D22F1BF261CC2609F1B1CCB0'
+$checksum     = 'C74DA1B0DBB6C47B782405F646C4CF38D47BC3946F32410302ED17F81F960DBB'
 $checksumType = 'sha256'
 $ExeFile      = 'frink.jar'
 $ShortcutName = 'Frink.lnk'
