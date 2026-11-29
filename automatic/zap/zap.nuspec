@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
   <metadata>
     <id>zap</id>
-    <version>2.17.0.20251217</version>
+    <version>2.17.1.20261129</version>
     <title>Zed Attack Proxy (ZAP) (Install)</title>
     <authors>Checkmarx</authors>
     <owners>tunisiano</owners>
@@ -10,9 +10,11 @@
     <licenseUrl>http://www.apache.org/licenses/LICENSE-2.0</licenseUrl>
     <projectUrl>https://www.zaproxy.org/</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@b42f135bcc8d707a68138dc63a4b3c3fabbca292/icons/zap.png</iconUrl>
-    <description># Zed Attack Proxy (ZAP)
+    <description><![CDATA[## Zed Attack Proxy (ZAP) (Install)
 
-The Zed Attack Proxy (ZAP) is one of the world's most popular free security tools and is actively maintained by hundreds of international volunteers. It can help you automatically find security vulnerabilities in your web applications while you are developing and testing your applications. Its also a great tool for experienced pentesters to use for manual security testing.
+# Zed Attack Proxy (ZAP)
+
+The Zed Attack Proxy (ZAP) is one of the world’s most popular free security tools and is actively maintained by hundreds of international volunteers. It can help you automatically find security vulnerabilities in your web applications while you are developing and testing your applications. Its also a great tool for experienced pentesters to use for manual security testing.
 
 ## Features
 
@@ -40,7 +42,16 @@ Some of ZAP's functionality:
 
 ## Maintainer's Note
 
-I produce and maintain Chocolatey packages in my spare time, for free. If you use my packages, and appreciate the time and effort I put into making and maintaining them, please consider [making a small donation](https://www.buymeacoffee.com/jtcmedia). Thank-you!</description>
+I produce and maintain Chocolatey packages in my spare time, for free. If you use my packages, and appreciate the time and effort I put into making and maintaining them, please consider [making a small donation](https://www.buymeacoffee.com/jtcmedia). Thank-you!
+
+#### [choco://zap](choco://zap)
+To use choco:// protocol URLs, install [(unofficial) choco:// Protocol support ](https://chocolatey.org/packages/choco-protocol-support)
+
+### Package-specific issue
+If this package isn't up-to-date for some days, [Create an issue](https://github.com/tunisiano187/Chocolatey-packages/issues/new/choose)
+
+Support the package maintainer and [![Patreon](https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@d15c4e19c709e7148588d4523ffc6dd3cd3c7e5e/icons/patreon.png)](https://www.patreon.com/bePatron?u=39585820)
+]]></description>
     <summary>The Zed Attack Proxy (ZAP) is an easy to use integrated penetration testing tool for finding vulnerabilities in web applications.</summary>
     <releaseNotes>https://www.zaproxy.org/docs/desktop/releases/2.17.0</releaseNotes>
     <copyright>Copyright (c)2025 ZAP Dev Team</copyright>
