@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 $packageName    = 'futuremark-systeminfo'
-$url            = 'https://d1ejs5fxm96rib.cloudfront.net/Futuremark_SystemInfo_5_93_1517.msi'
-$checksum       = '8ce9c2efdcfa672eafabd0bf633e282f316b03bf13b516a833ff80f95794bc71'
+$url            = 'https://d1ejs5fxm96rib.cloudfront.net/Futuremark_SystemInfo_5_94_1571.msi'
+$checksum       = 'a908f407aff2996f0ec9ab251db154567c4708918c9e81b57c24eb2a8ce63509'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
