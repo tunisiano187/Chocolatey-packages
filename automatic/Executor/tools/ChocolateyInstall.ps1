@@ -4,7 +4,7 @@ $packageArgs = @{
     PackageName     = $env:ChocolateyPackageName
     FileType        = 'exe'
     Url             = 'https://executor.dk/ExecutorSetup.exe'
-    Checksum        = '1142a7e495b8c8aca210570974bd3cb0db74104c9358fb654dfd35dee2157c06'
+    Checksum        = '2aa1269f3a5ceee26a35b731fbb1c21e9d7608aa45f971210dabddaf10cc9c89'
     ChecksumType    = 'sha256'
     SilentArgs      = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
 }
