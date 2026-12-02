@@ -3,7 +3,7 @@ $pp             = Get-PackageParameters
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 $url64          = 'https://1111-releases.cloudflareclient.com/windows/Cloudflare_WARP_Release-x64.msi'
-$checksum64     = '7F3E84D21FFF9D54CA799B6448424AEDDAEC6BEA676706DD7C512040A3622976'
+$checksum64     = '886A97433AFFFE0233EA61CFF18D6893EBE1586DF5A67DB5D8075385DB1E2C5E'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
