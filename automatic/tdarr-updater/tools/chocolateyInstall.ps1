@@ -5,8 +5,8 @@ $toolsDir    = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $packageArgs = @{
   packageName   = $packageName
   unzipLocation = "$env:ProgramFiles\Tdarr"
-  url           = 'https://storage.tdarr.io/versions/3.04.00/win32_x64/Tdarr_Updater.zip'
-  checksum      = '80A81A2F9D805E0ABC01A82FAD3EC4EC127243C7AFC7E43488052BA4838FDA68'
+  url           = 'https://storage.tdarr.io/versions/3.11.00/win32_x64/Tdarr_Updater.zip'
+  checksum      = '6B8732F3654936D88D7AEDC0F5EAAB1B97FD9B059A79682DF21F7DDAA61DABA5'
   checksumType  = 'sha256'
 }
 
