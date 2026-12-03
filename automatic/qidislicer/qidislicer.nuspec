@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>qidislicer</id>
+    <version>1.2.5</version>
+    <title>QIDISlicer</title>
+    <authors>QIDI Technology</authors>
+    <owners>tunisiano</owners>
+    <licenseUrl>https://github.com/QIDITECH/QIDISlicer/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://qidi3d.com</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@98bd14f264a0f577bce31d87bb2c662b0d856e2e/icons/qidislicer.png</iconUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description><![CDATA[## QIDISlicer
+QIDISlicer is a professional 3D printer slicing software which is perfectly compatible with all printers and 3D printing filaments of QIDI Technology (including the QIDI X-Max, X-Plus, X-Smart and QIDI Pro series). It is based on PrusaSlicer, itself derived from Slic3r.
+
+Key features:
+* Fast and stable 3D model slicer
+* Perfect compatibility with all QIDI TECH 3D printers and filaments
+* LAN and remote printer connection
+* Rich parameter settings and calibration tools
+
+### Package-specific issue
+If this package isn't up-to-date for some days, [Create an issue](https://github.com/tunisiano187/Chocolatey-packages/issues/new/choose)
+
+Support the package maintainer and [![Patreon](https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@d15c4e19c709e7148588d4523ffc6dd3cd3c7e5e/icons/patreon.png)](https://www.patreon.com/bePatron?u=39585820)
+]]></description>
+    <summary>QIDISlicer is QIDI Technology's 3D printer slicing software, based on PrusaSlicer.</summary>
+    <releaseNotes>https://github.com/QIDITECH/QIDISlicer/releases</releaseNotes>
+    <copyright>Copyright QIDI Technology</copyright>
+    <tags>qidislicer qidi slicer 3d-printing admin</tags>
+    <projectSourceUrl>https://github.com/QIDITECH/QIDISlicer</projectSourceUrl>
+    <packageSourceUrl>https://github.com/tunisiano187/Chocolatey-packages/tree/master/automatic/qidislicer</packageSourceUrl>
+    <docsUrl>https://github.com/QIDITECH/QIDISlicer/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/QIDITECH/QIDISlicer/issues</bugTrackerUrl>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
