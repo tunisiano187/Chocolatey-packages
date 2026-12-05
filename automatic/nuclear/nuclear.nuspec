@@ -16,6 +16,8 @@ nuclear is a free music streaming program that pulls content from free sources a
 If you know [mps-youtube](https://github.com/mps-youtube/mps-youtube), this is a similar music player but with a GUI.
 It's also focusing more on audio. Imagine Spotify which you don't have to pay for and with a bigger library.
 
+Note: the upstream installer is an unsigned NSIS (Nullsoft) executable, which some antivirus scanners flag heuristically based on the lack of a code-signing certificate rather than any detected malicious behavior - this is a known false-positive pattern for unsigned installers in general, not specific to nuclear.
+
 ## Features
 
 - Searching for and playing music from youtube (including integration with playlists), bandcamp (including albums), and soundcloud

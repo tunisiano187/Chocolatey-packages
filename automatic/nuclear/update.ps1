@@ -12,6 +12,13 @@ function global:au_SearchReplace {
             "(checksum64\s*=\s*').*(')"         = "`${1}$($Latest.Checksum64)`${2}"
             "(checksumType64\s*=\s*').*(')"     = "`${1}$($Latest.ChecksumType64)`${2}"
           }
+        # legal\VERIFICATION.txt was never wired into au_SearchReplace, so it stayed stuck on
+        # whatever version first created it (1.37.3) while the package itself moved on - caught by
+        # a chocolatey.org moderator review on v1.57.0.
+        ".\legal\VERIFICATION.txt" = @{
+            "(?i)(^\s*url\:\s*)\<.*\>"      = "`${1}<$($Latest.URL64)>"
+            "(?i)(^\s*checksum\:)\s*.*"     = "`${1}$($Latest.Checksum64)"
+          }
     }
 }
 
