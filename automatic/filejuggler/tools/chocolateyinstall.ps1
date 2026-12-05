@@ -3,7 +3,7 @@ $packageName    = $env:ChocolateyPackageName
 $installerType  = 'EXE'
 $silentArgs     = '/qb'
 $url            = 'https://www.filejuggler.com/download/filejuggler.exe'
-$checksum       = '6853F75658C551AF917D523FB7D985D2A7B6CAFBAB39E7002BC188E533BF09BB'
+$checksum       = '4B10AC7D738E78B52E851DA97CB7DAA5562FE2BB38D21C59316D448FBAC0275F'
 $checksumtype	= 'sha256'
 
 $scriptPath     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
