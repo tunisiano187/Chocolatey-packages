@@ -23,4 +23,4 @@ Using AU:
   Get-RemoteChecksum
 
 The file 'license.txt' is obtained from:
-  License: <https://github.com/Nexus-Mods/Nexus-Mod-Manager/blob/master/LICENSE>
+  License: <https://github.com/LADSoft/OrangeC/blob/master/LICENSE.TXT>
