@@ -2,7 +2,7 @@
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 $url            = 'https://www.binisoft.org/download/wfc6setup.exe'
-$checksum       = '00e2f18475a33460a3864178de4cd7bfb62e05e31222cf24f29314f129f40364'
+$checksum       = '36b75d53b29f57a4876e0d199d620410f060da1f0022930eadd9fb445b22ba33'
 $checksumType   = 'sha256'
 
 $packageArgs = @{

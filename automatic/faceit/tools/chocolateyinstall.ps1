@@ -2,7 +2,7 @@
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 $url            = 'https://faceit-client.faceit-cdn.net/release/FACEIT-setup-latest.exe'
-$checksum       = 'df7251bae1d770eba17399163a963b893a56db2f8a1ed00b8fa12acc4869b69a'
+$checksum       = 'fb7461d192d10e061ab2f21a6971e46dba8b7e9ce71ca8426bd965ade7f2e094'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
