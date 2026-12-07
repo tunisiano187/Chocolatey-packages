@@ -13,13 +13,6 @@ function global:au_SearchReplace {
 	}
 }
 
-function global:au_BeforeUpdate {
-	. ..\..\scripts\Get-FileVersion.ps1
-	$FileVersion = Get-FileVersion $Latest.URL32
-	$Latest.Checksum32 = $FileVersion.Checksum
-	$Latest.ChecksumType32 = $FileVersion.checksumType
-}
-
 function global:au_AfterUpdate($Package) {
 	. ..\..\scripts\Invoke-VirusTotalScan.ps1
 	Invoke-VirusTotalScan $Package
@@ -37,8 +30,25 @@ function global:au_GetLatest {
 		$version = '5.0.3.2025011901'
 	}
 
-	return @{ URL32 = $url32
-		Version = $version
+	. ..\..\scripts\Get-FileVersion.ps1
+	$FileVersion = Get-FileVersion $url32
+	$installContent = Get-Content "$PSScriptRoot\tools\chocolateyinstall.ps1" -Raw
+	$current_checksum = [regex]::Match($installContent, "\`$Checksum\s*=\s*'([a-fA-F0-9]+)'").Groups[1].Value
+	if ($current_checksum -and $current_checksum -ne $FileVersion.Checksum) {
+		try {
+			$lastModified = (Invoke-WebRequest -Uri $url32 -Method Head -UseBasicParsing).Headers['Last-Modified']
+			$dateStamp = ([datetime]::Parse($lastModified)).ToString('yyyyMMdd')
+		} catch {
+			$dateStamp = Get-Date -Format 'yyyyMMdd'
+		}
+		$version = "$version.$dateStamp"
+	}
+
+	return @{
+		URL32          = $url32
+		Version        = $version
+		Checksum32     = $FileVersion.Checksum
+		ChecksumType32 = $FileVersion.ChecksumType
 	}
 }
 
