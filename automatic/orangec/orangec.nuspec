@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
   <metadata>
     <id>orangec</id>
-    <version>7.20.1</version>
+    <version>0.0</version>
     <title>Orange C/C++ Compiler (Install)</title>
     <authors>David Lindauer</authors>
     <owners>tunisiano</owners>
@@ -25,6 +25,8 @@ Continuous integration for the project is being done at https://ci.appveyor.com/
 An interesting variation on this compiler is the MSIL version which can generate either DLL or EXE files for .net. 
 
 This compiler will run on WIN32 and also on DOS, and generate 32-bit programs for both.   However, unlike in CC386, the DOS version is the same build as the WIN32 version, and relies on Japheth's HXDOS extender to operate in DOS.  But it will still build traditional DPMI targets e.g. for DOS32A and other extenders; the only feature missing that the DOS version of CC386 had is support for far pointers.
+
+Note: the upstream installer is an unsigned Inno Setup executable, which some antivirus scanners flag heuristically based on the lack of a code-signing certificate rather than any detected malicious behavior - this is a known false-positive pattern for unsigned installers in general, not specific to this package.
 
 ---
 
