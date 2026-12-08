@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference     = 'Stop'
-$url                       = 'https://www.sdcard.org/downloads/formatter/eula_windows/SDCardFormatterv5_WinEN.zip'
-$Checksum                  = '9ADD165771A821863636CAE0D5D12D4E4F1B99A527CDA68A2F6651D7192F0514'
+$url                       = 'https://www.sdcard.org/downloads/formatter/eula_windows/SDCardFormatterv5_WinEN_504.zip'
+$Checksum                  = 'AAABF4F98077236A4EE2DD94224CF491ED23F1E059B3D506347AB3D40EB564AB'
 $ChecksumType              = 'sha256'
 
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"

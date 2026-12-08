@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 $packageName    = $env:chocolateyPackageName
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url            = 'https://github.com/Tautulli/Tautulli/releases/download/v2.19.1/Tautulli-windows-v2.19.1-x64.exe'
-$checksum       = '37936c60317d4846e35f1bebb9a50656c9021c2f8805db9ba6a6a67b7050fe7f'
+$url            = 'https://github.com/Tautulli/Tautulli/releases/download/v2.19.2/Tautulli-windows-v2.19.2-x64.exe'
+$checksum       = 'a3f30de69acdef7bdd459325e5e7c6ccfa032e022fac0079728befe3ecc6efb0'
 $checksumType   = 'sha256'
 
 $packageArgs = @{

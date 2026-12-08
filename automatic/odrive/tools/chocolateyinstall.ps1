@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
-$url			= 'https://dba0rg1h0v09q.cloudfront.net/odrivesync.8018.exe'
-$checksum		= '679525010fed207ee8169eefb4ce2460c34810fdaa2af9f3890e21a4905cd2c1'
+$url			= 'https://dba0rg1h0v09q.cloudfront.net/odrivesync.8043.exe'
+$checksum		= '072b1504adc7196e2d7805fd192225b97a53c1b6dfad0bc04f2663187c608558'
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   unzipLocation = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
