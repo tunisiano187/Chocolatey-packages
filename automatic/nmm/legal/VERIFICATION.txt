@@ -4,19 +4,19 @@ Verification is intended to assist the Chocolatey moderators and community
 in verifying that this package's contents are trustworthy.
 
 The embedded software has been downloaded from the listed download
-location on <https://github.com/Nexus-Mods/Nexus-Mod-Manager/releases/tag/0.93.16>
+location on <https://github.com/Nexus-Mods/Nexus-Mod-Manager/releases/tag/0.93.17>
 and can be verified by doing the following:
 
 1. Download the following:
 
-  url: <https://github.com/Nexus-Mods/Nexus-Mod-Manager/releases/download/0.93.16/NMM-0.93.16.exe>
+  url: <https://github.com/Nexus-Mods/Nexus-Mod-Manager/releases/download/0.93.17/NMM-0.93.17.exe>
 
   2. You can obtain the checksum using one of the following methods:
     - Use powershell function 'Get-FileHash'
     - Use Chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum:06DB13D117E06746424B058803C224E548064FE4FEED3ADA10E0601551FB390E
+  checksum:5B72E539DCCB9A85916927CFC853976E03169BEE332475ECED815F7956C34797
 
 Using AU:
 
