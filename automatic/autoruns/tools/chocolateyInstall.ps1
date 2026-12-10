@@ -1,7 +1,7 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $packageName  = $env:ChocolateyPackageName
 $url          = 'https://download.sysinternals.com/files/Autoruns.zip'
-$checksum     = 'REPLACEME'
+$checksum     = '986a89d58b44018deac4ea960575dc3a2b895b790e2c181219748898543455ad'
 $checksumType = 'sha256'
 
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
