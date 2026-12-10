@@ -20,7 +20,7 @@ function global:au_GetLatest {
 	# minepi.com is behind Cloudflare and consistently blocks datacenter IPs (AppVeyor CI)
 	# even with a browser User-Agent, causing a 403 and $url silently ending up empty.
 	# The Windows installer has always been hosted on GitHub releases, so query the GitHub
-	# releases API directly — it is reliable from datacenter IPs and needs no authentication
+	# releases API directly -- it is reliable from datacenter IPs and needs no authentication
 	# for public repositories.
 	$apiUrl  = 'https://api.github.com/repos/pi-node/pi-node/releases/latest'
 	$headers = @{
