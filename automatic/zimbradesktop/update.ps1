@@ -50,7 +50,7 @@ function global:au_GetLatest {
 
     $resp = Invoke-WebRequest -Uri $url32 -Method Head -UseBasicParsing -ErrorAction Stop
     if ($resp.StatusCode -ne 200) {
-        throw "Current Zimbra Desktop URL returned HTTP $($resp.StatusCode) — manual update may be needed: $url32"
+        throw "Current Zimbra Desktop URL returned HTTP $($resp.StatusCode) -- manual update may be needed: $url32"
     }
 
     return @{ URL32 = $url32; Version = $version }
