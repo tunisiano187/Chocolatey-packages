@@ -1,55 +1,67 @@
-import-module chocolatey-AU
+Import-Module chocolatey-AU
 
-$releases = 'https://www.crucial.com/support/storage-executive'
-
-function global:au_BeforeUpdate {
-	. ..\..\scripts\Get-FileVersion.ps1
-	$FileVersion = Get-FileVersion $Latest.URL64
-	$Latest.Checksum64 = $FileVersion.Checksum
-	$Latest.ChecksumType64 = $FileVersion.checksumType
-}
+$zipUrl = 'https://www.crucial.com/content/dam/crucial/support/storage-executive-win-64.zip'
 
 function global:au_GetLatest {
-	$package = [AUPackage]::new( $pwd )
-	# Without a browser-like User-Agent, crucial.com rejects the request outright ("Request
-	# Rejected... consult with your administrator", a WAF page) instead of serving the real
-	# page -- the previous regex match against that rejection page silently failed, leaving
-	# $Matches unset and throwing an opaque "Cannot index into a null array" on $Matches[0].
-	$download_page	= Invoke-WebRequest -UseBasicParsing -Uri $releases -UserAgent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-	$filere			= '\.zip$'
+    . ..\..\scripts\Get-FileVersion.ps1
 
-	$verre			= '(?<=Version\s)[\d.-]+(?=\s)'
-	if ($download_page.Content -notmatch $verre) {
-		throw "Could not find version pattern '$verre' on $releases"
-	}
-	$version		= $Matches[0].ToString()
-	#short-circuit if there is no new update to the webpage
-	$url64			= $download_page.links | Where-Object href -match $filere | Select-Object -First 1 -expand href
-	if ($url64.StartsWith("/")) {
-		# url is NOT fully qualified
-		$url64 = ([System.Uri]$releases).scheme + '://' + ([System.Uri]$releases).authority + $url64
-	}
+    # Read current checksum and version from committed install script
+    $install   = Get-Content "$PSScriptRoot\tools\chocolateyinstall.ps1" -Raw
+    $storedChk = [regex]::Match($install, "(?m)^\`$checksum64\s*=\s*'([^']+)'").Groups[1].Value
+    $storedVer = [regex]::Match($install, "(?m)^\`$version\s*=\s*'([^']+)'").Groups[1].Value
 
-	return @{
-		Url64             = $url64
-		Version           = $version
-	}
+    if (-not $storedChk -or -not $storedVer) {
+        throw "Could not parse current checksum or version from chocolateyinstall.ps1"
+    }
+
+    # Compute checksum of the latest ZIP (static URL always points to current release)
+    $FileVersion = Get-FileVersion $zipUrl
+
+    # If checksum unchanged, there is no update
+    if ($FileVersion.Checksum -ieq $storedChk) {
+        return @{ URL64 = $zipUrl; Version = $storedVer }
+    }
+
+    # Checksum changed -- extract the EXE to determine the new version number
+    $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) "crucial-se-$(Get-Random)"
+    New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+    try {
+        $zipPath = Join-Path $tmpDir 'se.zip'
+        Invoke-WebRequest -Uri $zipUrl -OutFile $zipPath -UseBasicParsing
+        Expand-Archive -Path $zipPath -DestinationPath $tmpDir -Force
+        $exeFile = Get-ChildItem -Path $tmpDir -Filter '*.exe' -Recurse | Select-Object -First 1
+        if (-not $exeFile) { throw "No EXE found in crucial storage-executive ZIP" }
+        $version = $exeFile.VersionInfo.FileVersion
+        if (-not $version) {
+            $version = [regex]::Match($exeFile.Name, 'storage-executive-([\d.]+)').Groups[1].Value
+        }
+        if (-not $version) { throw "Could not determine version from ZIP contents" }
+    } finally {
+        Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    return @{
+        URL64          = $zipUrl
+        Version        = $version
+        Checksum64     = $FileVersion.Checksum
+        ChecksumType64 = $FileVersion.ChecksumType
+    }
 }
 
 function global:au_AfterUpdate($Package) {
-	Import-Module ..\..\scripts\au_extensions.psm1
-	Invoke-VirusTotalScan $Package
+    Import-Module ..\..\scripts\au_extensions.psm1
+    Invoke-VirusTotalScan $Package
 }
 
 function global:au_SearchReplace {
-  @{
-      'tools\chocolateyInstall.ps1' = @{
-          "(^[$]url64\s*=\s*)('.*')"       	    = "`$1'$($Latest.Url64)'"
-		  "(^[$]version\s*=\s*)('.*')"			= "`$1'$($Latest.Version)'"
-          "(^[$]checksum64\s*=\s*)('.*')"     	= "`$1'$($Latest.Checksum64)'"
-          "(^[$]checksumType64\s*=\s*)('.*')" 	= "`$1'$($Latest.ChecksumType64)'"
-      }
-  }
+    @{
+        'tools\chocolateyinstall.ps1' = @{
+            "(^[$]url64\s*=\s*)('.*')"          = "`$1'$($Latest.URL64)'"
+            "(^[$]version\s*=\s*)('.*')"        = "`$1'$($Latest.Version)'"
+            "(^[$]checksum64\s*=\s*)('.*')"     = "`$1'$($Latest.Checksum64)'"
+            "(^[$]checksumType64\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumType64)'"
+        }
+    }
 }
 
 Update-Package -ChecksumFor none
