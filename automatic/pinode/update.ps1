@@ -1,7 +1,5 @@
 $ErrorActionPreference = 'Stop'
-import-module chocolatey-AU
-
-$releases = 'https://minepi.com/pi-blockchain/pi-node/'
+Import-Module chocolatey-AU
 
 function global:au_SearchReplace {
 	@{
@@ -19,31 +17,24 @@ function global:au_AfterUpdate($Package) {
 }
 
 function global:au_GetLatest {
-	# minepi.com/pi-blockchain/pi-node/ now 301-redirects to minepi.com/pi-node/ -- follow it
-	# with -UseBasicParsing's default redirect handling (Invoke-WebRequest follows 3xx
-	# automatically), so $releases itself doesn't need to change.
-	# minepi.com is behind Cloudflare and intermittently rejects requests with no User-Agent
-	# at all (PowerShell's default) -- confirmed live, a browser UA gets a normal 200 with the
-	# .exe link present. Without it, $url silently ends up empty and the error below reports an
-	# empty filename instead of the real cause.
-	$ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-	$url = ((Invoke-WebRequest -Uri $releases -UseBasicParsing -UserAgent $ua).Links | Where-Object {$_ -match ".exe"} | Select-Object -First 1).href
-	$filename = [System.IO.Path]::GetFileName($url)
-
-	# The installer filename changed from space/%20-separated ("Pi Network Setup 0.6.2.exe")
-	# to dot-separated ("Pi.Network.Setup.0.6.2.exe") -- confirmed live. [\s%20]+ (a character
-	# class, not the literal string "%20") never matched a literal ".", so $version was never
-	# assigned and AU's own validation threw the opaque "Invalid version: " (empty). Accept a
-	# dot too, and fail loudly if the filename format changes again instead of silently
-	# returning an unset version.
-	if ($filename -match "Setup[\s.%]*([0-9]+\.[0-9]+\.[0-9]+(?:\.[a-zA-Z0-9]+)?)\.exe$") {
-    	$version = $matches[1]
-	} else {
-		throw "Could not extract version from installer filename: $filename"
+	# minepi.com is behind Cloudflare and consistently blocks datacenter IPs (AppVeyor CI)
+	# even with a browser User-Agent, causing a 403 and $url silently ending up empty.
+	# The Windows installer has always been hosted on GitHub releases, so query the GitHub
+	# releases API directly — it is reliable from datacenter IPs and needs no authentication
+	# for public repositories.
+	$apiUrl  = 'https://api.github.com/repos/pi-node/pi-node/releases/latest'
+	$headers = @{
+		'Accept'     = 'application/vnd.github+json'
+		'User-Agent' = 'chocolatey-au-updater'
+	}
+	$release  = Invoke-RestMethod -Uri $apiUrl -Headers $headers
+	$version  = $release.tag_name
+	$winAsset = $release.assets | Where-Object { $_.name -match 'Setup.*\.exe$' } | Select-Object -First 1
+	if (-not $winAsset) {
+		throw "No Windows installer found in pi-node release $version"
 	}
 
-	$Latest = @{ URL32 = $url; Version = $version }
-	return $Latest
+	return @{ URL32 = $winAsset.browser_download_url; Version = $version }
 }
 
 update -ChecksumFor 32
