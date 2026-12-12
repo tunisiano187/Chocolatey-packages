@@ -10,21 +10,27 @@ function global:au_BeforeUpdate {
 }
 
 function global:au_GetLatest {
-	$package = [AUPackage]::new( $pwd )
 	# Without a browser-like User-Agent, crucial.com rejects the request outright ("Request
 	# Rejected... consult with your administrator", a WAF page) instead of serving the real
-	# page -- the previous regex match against that rejection page silently failed, leaving
-	# $Matches unset and throwing an opaque "Cannot index into a null array" on $Matches[0].
+	# page.
 	$download_page	= Invoke-WebRequest -UseBasicParsing -Uri $releases -UserAgent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-	$filere			= '\.zip$'
 
+	# The page renders "Version 12.11 for Windows" as visible text, but the raw HTML can have
+	# tags sitting between "Version" and the digits (e.g. the number wrapped in its own <span>)
+	# - strip tags before matching so a markup-only change on the page doesn't break this again
+	# without the page's actual visible version text having changed at all.
+	$plainText		= $download_page.Content -replace '<[^>]+>', ' '
 	$verre			= '(?<=Version\s)[\d.-]+(?=\s)'
-	if ($download_page.Content -notmatch $verre) {
+	if ($plainText -notmatch $verre) {
 		throw "Could not find version pattern '$verre' on $releases"
 	}
 	$version		= $Matches[0].ToString()
-	#short-circuit if there is no new update to the webpage
+
+	$filere			= '\.zip(\?|$)'
 	$url64			= $download_page.links | Where-Object href -match $filere | Select-Object -First 1 -expand href
+	if (-not $url64) {
+		throw "Could not find a .zip download link on $releases"
+	}
 	if ($url64.StartsWith("/")) {
 		# url is NOT fully qualified
 		$url64 = ([System.Uri]$releases).scheme + '://' + ([System.Uri]$releases).authority + $url64
