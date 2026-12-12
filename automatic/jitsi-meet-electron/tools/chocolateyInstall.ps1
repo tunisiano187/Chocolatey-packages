@@ -16,8 +16,8 @@ New-Item -ItemType Directory -Force -Path $downtemp | Out-Null
 $packageArgs = @{
   packageName   = 'jitsi-meet-electron'
   fileFullPath  = "$downtemp\jitsi-meet.exe"
-  url           = 'https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.exe'
-  checksum      = '30E56EA530EFD1EEEE44EF9EF9F8DB9E3D2890F1543024574DE5D56BFFE5D9DC'
+  url           = 'https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.exe'
+  checksum      = '9ECF95698DED7E3166A2F90C33E4E5580BAD2AD8E3B2131B5D5A9F5B2C041BB8'
   checksumType  = 'sha256'
 }
 Get-ChocolateyWebFile @packageArgs
