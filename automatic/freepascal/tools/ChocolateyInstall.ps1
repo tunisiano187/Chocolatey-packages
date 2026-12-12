@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $PackageName    = 'freepascal'
-$Url32          = 'https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/fpc-3.2.2.i386-win32.exe/download'
-$checksum       = '7ec78b1790ecac7685f440b17f9e03865bc09846b7c068a9270c4d37704b5ac8'
+$Url32          = 'https://sourceforge.net/projects/freepascal/files/Win32/3.2.4/fpc-3.2.4.i386-win32.exe/download'
+$checksum       = '476d558f271bf13525b8f4e7394ff07c350afcd1cc6c05d2e616e0c7b4175586'
 $checksumType   = 'sha256'
-$Url64          = 'https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe/download'
-$checksum64     = '7ec78b1790ecac7685f440b17f9e03865bc09846b7c068a9270c4d37704b5ac8'
+$Url64          = 'https://sourceforge.net/projects/freepascal/files/Win32/3.2.4/fpc-3.2.4.win32.and.win64.exe/download'
+$checksum64     = '476d558f271bf13525b8f4e7394ff07c350afcd1cc6c05d2e616e0c7b4175586'
 $checksumType64 = 'sha256'
 
 $ToolsPath = Split-Path -Parent $MyInvocation.MyCommand.Definition
