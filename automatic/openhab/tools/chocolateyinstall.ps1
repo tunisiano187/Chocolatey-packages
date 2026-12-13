@@ -21,8 +21,8 @@ if (!($env:JAVA_HOME)) {
 $packageArgs = @{
   packageName    = $packageName
   unzipLocation  = $toolsDir
-  url            = 'https://github.com/openhab/openhab-distro/releases/download/5.3.0.M6/openhab-5.3.0.M6.zip'
-  checksum       = '3D0AAFBC1245F516FD8E90F7930BF530153D339946294ABC2F83E30BBB6FAAE9'
+  url            = 'https://github.com/openhab/openhab-distro/releases/download/5.3.0.M7/openhab-5.3.0.M7.zip'
+  checksum       = '4583272503B4BEDE8F9197D1FA15182830250721460D2D1EF0707967521FF43F'
   checksumType   = 'sha256'
 }
 
