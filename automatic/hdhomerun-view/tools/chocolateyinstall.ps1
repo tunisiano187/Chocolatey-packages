@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
-$url            = 'https://download.silicondust.com/hdhomerun/hdhomerun_windows_20261208.exe'
-$checksum       = '7DCE34B4A6A032C45240617319C9229BD76B8521471263734EDF3189D17B8BC1'
+$url            = 'https://download.silicondust.com/hdhomerun/hdhomerun_windows_20261212.exe'
+$checksum       = '361D034B3C2C4372FF25256E990E66349EA56EE7F8C33414688124AB2FA1D4A1'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
