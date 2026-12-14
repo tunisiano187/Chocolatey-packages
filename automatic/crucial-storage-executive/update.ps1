@@ -20,11 +20,11 @@ function global:au_GetLatest {
 	# - strip tags before matching so a markup-only change on the page doesn't break this again
 	# without the page's actual visible version text having changed at all.
 	$plainText		= $download_page.Content -replace '<[^>]+>', ' '
-	$verre			= '(?<=Version\s)[\d.-]+(?=\s)'
+	$verre			= 'Version\s+([\d.-]+)'
 	if ($plainText -notmatch $verre) {
 		throw "Could not find version pattern '$verre' on $releases"
 	}
-	$version		= $Matches[0].ToString()
+	$version		= $Matches[1].ToString()
 
 	$filere			= '\.zip(\?|$)'
 	$url64			= $download_page.links | Where-Object href -match $filere | Select-Object -First 1 -expand href
