@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop';
 
 $packageName = $env:ChocolateyPackageName
-$url32='https://cdn.confiared.com/ultracopier.herman-brule.com/files/3.1.0.7/ultracopier-windows-x86-3.1.0.7-setup.exe'
-$url64='https://cdn.confiared.com/ultracopier.herman-brule.com/files/3.1.0.7/ultracopier-windows-x86_64-3.1.0.7-setup.exe'
-$checksum32='1d5856e37b45f8d88e3087f562ee5c9e129f254dc6a0e9ec94637c36a7b852d0'
-$checksum64='5448104fcbc6731dfd270b351e22a1d034b1c09ee083804776fcfa1b1340e95f'
+$url32='https://cdn.confiared.com/ultracopier.herman-brule.com/files/3.1.0.8/ultracopier-windows-x86-3.1.0.8-setup.exe'
+$url64='https://cdn.confiared.com/ultracopier.herman-brule.com/files/3.1.0.8/ultracopier-windows-x86_64-3.1.0.8-setup.exe'
+$checksum32='3cad33b756fc134a5b41057e0221fc5c05dffef42846e112ec6f60d4c5deac0f'
+$checksum64='b54349cf87506cba33efd038a88bc5f947624487090a099ab8cea8253efc2e93'
 $checksumType='sha256'
 
 $packageArgs = @{
