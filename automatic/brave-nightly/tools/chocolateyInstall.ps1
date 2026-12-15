@@ -3,8 +3,8 @@ $toolsPath = Split-Path $MyInvocation.MyCommand.Definition
 . $toolsPath\helpers.ps1
 
 $packageName      = $env:ChocolateyPackageName
-$url32            = 'https://github.com/brave/brave-browser/releases/download/v1.103.38/BraveBrowserStandaloneSilentNightlySetup.exe'
-$checksum32       = 'ab278d9d87d69c4c4bc47cdfe05e896c249a6a6bc74c9f2e62c6964d6559f892'
+$url32            = 'https://github.com/brave/brave-browser/releases/download/v1.103.40/BraveBrowserStandaloneSilentNightlySetup.exe'
+$checksum32       = '19235556024b4a4de348b2792078793ba7eb8d0f3a72c7cd271a995e2b4b31ed'
 $checksumType32   = 'sha256'
 
 $packageArgs = @{
