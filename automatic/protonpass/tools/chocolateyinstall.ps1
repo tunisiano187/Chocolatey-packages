@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64          = 'https://proton.me/download/pass/windows/ProtonPass_1.45.0.msix'
-$checksum64     = '736FA4BE6F7436B4D4300C9D2BB3D4A9657DCCCC53F076CBC4E1C7120236F9F7'
+$url64          = 'https://proton.me/download/pass/windows/ProtonPass_1.46.0.msix'
+$checksum64     = '7DEEB77B6D056386E25551E1717C5910D002ADE9804C2F77D873B9504FDFE4AA'
 $checksumType64 = 'sha256'
 
 if ((Get-IsWinServer)) {
