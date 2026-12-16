@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 $packageName    = 'netdrive'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url            = 'https://downloads.bdrive.com/netdrive/builds/7991e41560d14027be7bb70daaf7a9d2/NetDrive3-4.0.69.msi'
-$checksum       = 'C0583C04AAA8CA80E5F9DE709E81FCC6F3AF11D63F85AFF43A7081F30E84BE2B'
+$url            = 'https://downloads.bdrive.com/netdrive/builds/61462816edbd4dc2b53cd3104a1d5a9d/NetDrive3-4.0.74.msi'
+$checksum       = '8374A856B7C4EFAD0B33A763E1E210BBDCB93EF4652E9447E89D1F527E40C3DE'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
