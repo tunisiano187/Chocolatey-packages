@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 $packageName = '$env:ChocolateyPackageName'
-$url = 'https://download.electrum.org/4.8.4/electrum-4.8.4-portable.exe'
-$checksum = '8f3994f72c0f8a149cd461351c7b698edf0cf2e121448aa0142b80ee5f3941b7'
+$url = 'https://download.electrum.org/4.9.0/electrum-4.9.0-portable.exe'
+$checksum = '476de1465ee037ad95a47cf81afa1acdc61e9a7636c60e1dd6009954a9beadc7'
 $checksumType = 'sha256'
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $installFile = Join-Path $toolsDir "electrum.exe"
