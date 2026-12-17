@@ -2,7 +2,7 @@
 $packageName    = 'performancetest'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url            = 'https://www.passmark.com/downloads/PerformanceTest_Windows_x86-64.exe'
-$checksum       = '6B52FED1E9366C59C405DE5A7F11C0CCAE944C96E9166E0F0BEE22F539C682F0'
+$checksum       = 'B925A90D7BA6083A0D99195D169216EF1281E312F9E354036E2A53411E84DA96'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
