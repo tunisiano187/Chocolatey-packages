@@ -2,11 +2,11 @@
 
 $packageName      = '1password-cli'
 $toolsDir         = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url              = 'https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_windows_386_v2.43.0.zip'
-$checksum         = 'E72AAAB16266772454669DC8762E9D17841AA30D10470803BCBB95631C0156B2'
+$url              = 'https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_windows_386_v2.44.0.zip'
+$checksum         = '7842B4C03275EFECE033E8C770C883BE8A414FE8FEFBC913187E349EB04987CC'
 $checksumType     = 'sha256'
-$url64            = 'https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_windows_amd64_v2.43.0.zip'
-$checksum64       = 'F78E23D281B818F10420CC8380A0E8991F51E746F8E06E1F992EF9B296ABC12B'
+$url64            = 'https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_windows_amd64_v2.44.0.zip'
+$checksum64       = 'CDE9DC31E5F0807B1190B852F6C3A82856D2FDBC439637440DC4883C8A598AA3'
 $checksumType64   = 'sha256'
 
 $packageArgs = @{
