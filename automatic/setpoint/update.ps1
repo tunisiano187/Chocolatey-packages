@@ -21,6 +21,9 @@ function global:au_AfterUpdate($Package) {
 
 function global:au_GetLatest {
     $json = Invoke-RestMethod -Method Get -Uri $releases
+    if (-not $json.articles -or $json.articles.Count -eq 0) {
+        throw "Logitech API returned no SetPoint articles at $releases"
+    }
     $var = $json.articles[0].body
     $regex = 'href="([^"]+\.exe)"'
     $match = $var | Select-String -Pattern $regex
