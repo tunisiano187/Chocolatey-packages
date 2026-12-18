@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop';
-$url            = 'https://github.com/ollama/ollama/releases/download/v0.40.22/OllamaSetup.exe'
-$checksum       = '540e14f8a23d49aa0af3fdcd558e920834482b0c8dfcb8d61ae6356a923dd988'
+$url            = 'https://github.com/ollama/ollama/releases/download/v0.40.24/OllamaSetup.exe'
+$checksum       = '6de987ad5e448e57c198ced2e08bdbae612c622689590c9211cdae5ce350e3bb'
 $checksumType   = 'sha256'
 
 $packageArgs = @{

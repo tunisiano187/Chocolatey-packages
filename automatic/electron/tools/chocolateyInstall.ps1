@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 # Electron stopped publishing a win32-ia32 (32-bit Windows) build as of v44 -- 64-bit only now.
-$url = 'https://github.com/electron/electron/releases/download/v45.8.1/electron-v45.8.1-win32-x64.zip'
-$checksum = '79952d052efe63056a11e868b1261585222a2bad42591d92ee90e7c0e10d1178'
+$url = 'https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip'
+$checksum = '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3'
 $checksumType = 'sha256'
 
 $packageArgs = @{
