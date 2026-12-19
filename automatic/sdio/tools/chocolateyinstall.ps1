@@ -2,8 +2,8 @@
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 $checksumType   = 'sha256'
-$checksum       = '9971d677907613dad037d024483424e2c9613daa5946d100942a78f5286ff6b9'
-$url            = 'https://www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.9.894.zip'
+$checksum       = 'a1b8a52c453be538457b9d3b74deefc5eda22943e8b19c62a610e60ac8cef6b1'
+$url            = 'https://www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.10.898.zip'
 
 $packageArgs = @{
     packageName   = 'sdio'
