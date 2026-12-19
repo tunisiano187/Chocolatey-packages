@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
-$url            = 'https://www.wagnardsoft.com/DDU/download/DDU%20v18.1.5.4.exe'
-$checksum       = 'fa6656c25241f1ce94460d3eedf2982ccf272f8c82589fc257c60182b2e5168a'
+$url            = 'https://download.wagnardsoft.com/DDU/DDU%20v18.1.6.4.exe'
+$checksum       = '2d59f9564c9c4d45f12c082b91fb9e3d25a45b658b7b60a033798cda9c50650d'
 $checksumType   = 'sha256'
 $referer        = 'https://www.wagnardsoft.com/display-driver-uninstaller-ddu'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
