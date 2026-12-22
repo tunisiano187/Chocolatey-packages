@@ -2,7 +2,7 @@
 $packageName        = 'adwcleaner'
 $toolsDir           = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url                = 'https://downloads.malwarebytes.com/file/adwcleaner'
-$checksum           = '7108ED065682EAA24B007C54FD994648C868BFE86A0A61648319E9707DA73965'
+$checksum           = '899E3ADF70C020C58FDDF37080832040C5D1CE9B12D784A484CCD2EE71DB34E4'
 $checksumType       = 'sha256'
 $shortcutName       = 'AdwCleaner.lnk'
 $portableEXE        = "adwcleaner.exe"
