@@ -2,10 +2,10 @@
 $packageName    = 'ntlite-free'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url            = 'https://downloads.ntlite.com/files/NTLite_setup_x86_legacy.exe'
-$checksum       = 'b16da78471f8a860007bf46ce065a5544b09b5d76d0e67ad061e68d58ad43410'
+$checksum       = 'f7f704d9c7daed678660933a46caffc7a497000ea35d6cf182a9ddc56a9566f5'
 $checksumType   = 'sha256'
 $url64          = 'https://downloads.ntlite.com/files/NTLite_setup_x64.exe'
-$checksum64     = 'd3b268700f917425f788b8597ba425f8cc0adb2771224f3d8a9f6500ba97ce53'
+$checksum64     = 'a1d9909c5f647f64f7956721843bef17fb8891c379ecef4df01aae2fe9993801'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
