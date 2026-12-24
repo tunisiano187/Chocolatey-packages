@@ -7,8 +7,8 @@
     <packageSourceUrl>https://github.com/tunisiano187/Chocolatey-packages/tree/master/automatic/voicemod</packageSourceUrl>
     <owners>tunisiano</owners>
 
-    <title>voicemod (Free)</title>
-    <authors>VoiceMod</authors>
+    <title>Voicemod</title>
+    <authors>Voicemod Inc.</authors>
     <projectUrl>https://www.voicemod.net/</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@96ccc2ecf9cdc0b75592d3095130de0ec24bf396/icons/voicemod.jpg</iconUrl>
     <copyright>VoiceMod</copyright>
@@ -18,28 +18,24 @@
     <mailingListUrl>https://www.voicemod.net/blog/</mailingListUrl>
 
     <tags>voicemod Voice modulator</tags>
-    <summary>FREE Real Time Voice Changer for Online Games</summary>
-    <description><![CDATA[## voicemod
-Voicemod is the best free voice changer & soundboard software for Windows (coming soon for Linux and Mac OSX). A simple online voice modifier and transformer with effects capable of converting your voice into robot, female or girl online. It?s great for games and chatting as an app. In addition, it integrates perfectly with Stream Deck and Streamlabs OBS.
+    <summary>Real-time voice changer and soundboard for Windows.</summary>
+    <description>## voicemod
 
-Use this incredible voice changer also in applications such as Wire, Vivox (Overtone), Paltalk, Mumble, Tox, Riot.im, ooVoo, Viber, Ekiga, Jitsi, Ventrilo or Hangouts. Create your Voice Skins in seconds! Voice changing for everyone! Use it in video editors too!
+Voicemod is a real-time voice changer and soundboard for Windows. It installs a virtual audio device so the changed voice can be used in games, chat and streaming applications.
 
-Troll like a PRO!
+Voicemod is freemium software: the base app is free, some voices and features require a paid license.
+
+Note: the package installs Voicemod's official web installer, which downloads the current version of the app from Voicemod during installation, so an internet connection is required. The web installer is checksummed; the app it downloads is not. The package version follows the version Voicemod publishes in its update feed.
 
 ### Package-specific issue
 If this package isn't up-to-date for some days, [Create an issue](https://github.com/tunisiano187/Chocolatey-packages/issues/new/choose)
 
 Support the package maintainer and [![Patreon](https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@d15c4e19c709e7148588d4523ffc6dd3cd3c7e5e/icons/patreon.png)](https://www.patreon.com/tunisiano)
-]]></description>
+</description>
     <releaseNotes>
 #### Package
 * Automatically built and uploaded by [tunisiano](https://chocolatey.org/profiles/tunisiano)
 * Package not up-to-date after a few days ? [Create an issue](https://github.com/tunisiano187/Chocolatey-packages/issues/new/choose)</releaseNotes>
-  <dependencies>
-      <dependency id="autohotkey.portable" version="1.1.33.01" />
-      <dependency id="vcredist2017" version="14.16.27033" />
-      <dependency id="dotnetfx" version="4.7.2.20180712" />
-    </dependencies>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
