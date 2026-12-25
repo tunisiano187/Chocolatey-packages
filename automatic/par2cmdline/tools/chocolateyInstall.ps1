@@ -1,8 +1,8 @@
-﻿$url            = 'https://github.com/Parchive/par2cmdline/releases/download/v2.0.0/par2cmdline-2.0.0-win-x64.zip'
-$checksum       = '0c366b0e3348ad48b93562361c53966b6717b7d9655e35849e9c506f1eaa9ae4'
+﻿$url            = 'https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0-win-x64.zip'
+$checksum       = 'a0ec8a9874796b0fb5213f836261edd2a73d5e3fe2254246e8bf47612ed802df'
 $checksumType   = 'sha256'
-$url64          = 'https://github.com/Parchive/par2cmdline/releases/download/v2.0.0/par2cmdline-2.0.0-win-x64.zip'
-$checksum64     = '0c366b0e3348ad48b93562361c53966b6717b7d9655e35849e9c506f1eaa9ae4'
+$url64          = 'https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0-win-x64.zip'
+$checksum64     = 'a0ec8a9874796b0fb5213f836261edd2a73d5e3fe2254246e8bf47612ed802df'
 $checksumType64 = 'sha256'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
