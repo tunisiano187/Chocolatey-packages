@@ -10,7 +10,7 @@
     <title>Voicemod</title>
     <authors>Voicemod Inc.</authors>
     <projectUrl>https://www.voicemod.net/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@96ccc2ecf9cdc0b75592d3095130de0ec24bf396/icons/voicemod.jpg</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/tunisiano187/Chocolatey-packages@53ccf04e0621fce53cfb96004ffcd1d080ad2155/icons/voicemod.png</iconUrl>
     <copyright>VoiceMod</copyright>
     <licenseUrl>https://www.voicemod.net/terms-of-use/</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
