@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 $packageName    = $env:ChocolateyPackageName
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url            = 'https://github.com/duplicati/duplicati/releases/download/v2.4.2.101_canary_2026-12-18/duplicati-2.4.2.101_canary_2026-12-18-win-x64-gui.zip'
-$checksum       = '5a8ca321b9104826360ec5cd17beeea165e24488c190406b8fddf2b3150ec0b5'
+$url            = 'https://github.com/duplicati/duplicati/releases/download/v2.4.2.102_canary_2026-12-26/duplicati-2.4.2.102_canary_2026-12-26-win-x64-gui.zip'
+$checksum       = '40ba88c6d13f5e62857529273c1bdd604ba193e75ce4ae6a55f627c3988af2d8'
 $checksumType   = 'sha256'
 
 
