@@ -9,14 +9,14 @@ and can be verified by doing the following:
 
 1. Download the following:
 
-  url: <https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64-setup.exe>
+  url: <https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_x64-setup.exe>
 
 2. You can obtain the checksum using one of the following methods:
   - Use powershell function 'Get-FileHash'
   - Use Chocolatey utility 'checksum.exe'
 
   checksum type: sha256
-  checksum:C08190B9B8D80DC0FE1AD93B8A9251D99B4D033CD52DCD3B6300E26201C75F39
+  checksum:393B158E59414C5FE59B74A7E5638EB1CB8FF8529B527FB365FB36F4F820A87D
 
 Using AU:
 
