@@ -10,8 +10,12 @@ permissions:
 jobs:
   rewrite-commits:
     runs-on: ubuntu-latest
-    # Prevents infinite loop when this workflow itself force-pushes
-    if: github.actor != 'github-actions[bot]'
+    # Prevents infinite loop when this workflow itself force-pushes. Also skips fork PRs:
+    # github.head_ref only names a branch in the fork, not in this repo, so checking it out
+    # by ref on this repo fails outright - and even if it didn't, GITHUB_TOKEN has no push
+    # access to someone else's fork, so the final `git push` would fail anyway. Nothing here
+    # is actionable until the PR is merged (or the contributor rewrites their own commits).
+    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
         with:

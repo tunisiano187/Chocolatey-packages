@@ -13,6 +13,11 @@ permissions:
 jobs:
   sonar:
     runs-on: ubuntu-latest
+    # Fork PRs don't get repository secrets (SONAR_TOKEN included) for pull_request-triggered
+    # runs - a security default to stop a malicious fork PR from exfiltrating them. Running
+    # anyway just fails with "Not authorized" every time. Analysis for that code still happens
+    # once the PR lands on master via the push trigger above.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
     - uses: actions/checkout@v7.0.1
       with:
