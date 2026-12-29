@@ -1,11 +1,11 @@
 ﻿$packageName        = $env:ChocolateyPackageName
 $installerType      = 'msi'
 $silentArgs         = '/quiet /qn /norestart'
-$url32              = 'https://github.com/stefankueng/CryptSync/releases/download/1.4.12/CryptSync-1.4.12.msi'
-$Checksum32         = '382d064baec16b019bfdbcad5b75fa0eff8896add4399f1f3c314bdc66d73751'
+$url32              = 'https://github.com/stefankueng/CryptSync/releases/download/1.4.13/CryptSync-1.4.13.msi'
+$Checksum32         = '14f5cbac57832ab89ae21818f5abd8ea60d1b077135c480bc3885279cf42728b'
 $checksumType32     = 'sha256'
-$url64              = 'https://github.com/stefankueng/CryptSync/releases/download/1.4.12/CryptSync64-1.4.12.msi'
-$checksum64         = '7f3f26c7e7e9cc809482644c0781345aa3df8259b19801076654914ecc2f4e62'
+$url64              = 'https://github.com/stefankueng/CryptSync/releases/download/1.4.13/CryptSync64-1.4.13.msi'
+$checksum64         = 'a9d3672d1b679e442456c48837ec37be81e4036f273248f3f20adeec01d14ab2'
 $checksumType64     = 'sha256'
 $validExitCodes     = @(0)
 
