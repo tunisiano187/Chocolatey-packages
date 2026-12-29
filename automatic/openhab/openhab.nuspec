@@ -63,7 +63,7 @@ Support the package maintainer and [![Patreon](https://cdn.jsdelivr.net/gh/tunis
     <mailingListUrl>https://community.openhab.org/</mailingListUrl>
     <bugTrackerUrl>https://github.com/openhab/openhab-distro/issues</bugTrackerUrl>
     <dependencies>
-      <dependency id="zulu17" />
+      <dependency id="zulu21" />
     </dependencies>
   </metadata>
   <files>
