@@ -3,8 +3,8 @@ $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 . "$(Join-Path $toolsDir commonEnv.ps1)"
 
 $checksumType = 'sha256'
-$url          = 'https://github.com/sirjuddington/SLADE/releases/download/3.3.2/SLADE_3.3.2_win_x64.7z'
-$checksum     = '81f5f123e6061771329bea7a2d52a1aeceb1499c4d90d0fafd94f8f6ff8124a1'
+$url          = 'https://github.com/sirjuddington/SLADE/releases/download/3.3.3/SLADE_3.3.3_win_x64.7z'
+$checksum     = '630cb8a86708528107ac5f974e05fdb9d69dbddc8030cd82fed21b866a8a34d3'
 
 
 $unzipLocation = $installLocation
